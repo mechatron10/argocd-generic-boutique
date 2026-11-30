@@ -122,8 +122,8 @@ volumes:
     emptyDir: {}
 
 
-
-
-
-
-
+monitoring:
+  enabled: true
+  portName: http
+  path: /metrics
+  interval: 15s

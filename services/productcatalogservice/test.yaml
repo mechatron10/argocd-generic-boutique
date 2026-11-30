@@ -101,3 +101,10 @@ authoriztionPolicies:
 
 sidecars:
   create: false
+
+
+monitoring:
+  enabled: true
+  portName: http
+  path: /metrics
+  interval: 15s

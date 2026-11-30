@@ -1,0 +1,16 @@
+prometheus:
+  prometheusSpec:
+    # Allows Prometheus to discover ServiceMonitors across all namespaces (like 'boutique')
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 7d
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 250m
+
+grafana:
+  adminPassword: "admin" # Note: In production/interviews, mention using External Secrets / Sealed Secrets
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL # Automatically loads dashboards from ConfigMaps in any namespace

@@ -8,38 +8,44 @@ spec:
   
   sourceRepos:
     - https://github.com/mechatron10/argocd-generic-boutique.git
+    - https://prometheus-community.github.io/helm-charts
 
   destinations:
     - namespace: botique
-      server: https://kubernetes.default.svc 
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
 
+  # Required for Prometheus Operator CRDs, webhooks, and node-exporter RBAC 
   clusterResourceWhitelist: # the cluster scoped resources are given the permissions as below namespace is a cluster scoped resource and hence it is defined in the clusterresource whitelist
-    - group: ""
-      kind: Namespace
+    - group: "*"
+      kind: "*"
 
   namespaceResourceWhitelist:
-  - group: ""
-    kind: Pod
-  - group: apps
-    kind: Deployment
-  - group: apps
-    kind: ReplicaSet
-  - group: ""
-    kind: ConfigMap
-  - group: ""
-    kind: Secret
-  - group: ""
-    kind: Service
-  - group: "batch"
-    kind: Job
-  - group: ""
-    kind: "ServiceAccount"
+    - group: "*"
+      kind: "*"  
+  # - group: ""
+  #   kind: Pod
+  # - group: apps
+  #   kind: Deployment
+  # - group: apps
+  #   kind: ReplicaSet
+  # - group: ""
+  #   kind: ConfigMap
+  # - group: ""
+  #   kind: Secret
+  # - group: ""
+  #   kind: Service
+  # - group: "batch"
+  #   kind: Job
+  # - group: ""
+  #   kind: "ServiceAccount"
 
-  clusterResourceBlacklist:  # the other cluster resources which are not whitelisted are denied the permissions by default there is no need of explicitily denying the permissions  
-  - group: rbac.authorization.k8s.io
-    kind: ClusterRole
-  - group: rbac.authorization.k8s.io
-    kind: ClusterRoleBinding
+  # clusterResourceBlacklist:  # the other cluster resources which are not whitelisted are denied the permissions by default there is no need of explicitily denying the permissions  
+  # - group: rbac.authorization.k8s.io
+  #   kind: ClusterRole
+  # - group: rbac.authorization.k8s.io
+  #   kind: ClusterRoleBinding
   roles:
   - name: dev-readonly
     description: Read-only access for developers

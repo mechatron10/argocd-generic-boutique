@@ -9,6 +9,7 @@ spec:
   sourceRepos:
     - https://github.com/mechatron10/argocd-generic-boutique.git
     - https://prometheus-community.github.io/helm-charts
+    - ghcr.io/prometheus-community/charts
 
   destinations:
     - namespace: botique

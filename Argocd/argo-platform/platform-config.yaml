@@ -15,6 +15,8 @@ spec:
       server: https://kubernetes.default.svc
     - namespace: monitoring
       server: https://kubernetes.default.svc
+    - namespace: kube-system
+      server: https://kubernetes.default.svc
 
   # Required for Prometheus Operator CRDs, webhooks, and node-exporter RBAC 
   clusterResourceWhitelist: # the cluster scoped resources are given the permissions as below namespace is a cluster scoped resource and hence it is defined in the clusterresource whitelist
